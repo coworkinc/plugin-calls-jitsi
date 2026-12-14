@@ -3,9 +3,9 @@ import test from "node:test";
 import { bundle } from "../../../tests/helpers/plugin-bundle.mjs";
 
 const { jitsiDomain, roomName, provider, plugin } = await bundle("jitsi", `
-	export { jitsiDomain, roomName } from "./external/calls-jitsi/src/room.ts";
-	export { default as provider } from "./external/calls-jitsi/src/video.ts";
-	export { default as plugin } from "./external/calls-jitsi/src/index.ts";
+	export { jitsiDomain, roomName } from "./packages/plugin-calls-jitsi/src/room.ts";
+	export { default as provider } from "./packages/plugin-calls-jitsi/src/video.ts";
+	export { default as plugin } from "./packages/plugin-calls-jitsi/src/index.ts";
 `);
 
 test("plugin and provider are declared", () => {
